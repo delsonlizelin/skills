@@ -26,7 +26,7 @@ mkdir -p "$out/ibm"
 if [ "$tpl" = blank ]; then
   cat > "$out/index.html" <<'HTML'
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

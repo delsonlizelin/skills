@@ -18,7 +18,7 @@ A general visual-design skill. It sets **which fonts, colors, grid and motion to
 | Trigger | Opt-in, only when the user names IBM design / Carbon / Plex |
 | Layering | **Style layer.** impeccable, dataviz and artifact-design keep their method; this skill replaces their visual choices. code-video and doc-summary swap Paper Atlas for this style when asked |
 | Brand | **IBM-grounded, unbranded.** Never the IBM logo, 8-bar, Rebus or IBM bylines; Plex, tokens, icons and pictograms used freely |
-| Themes | **White ↔ G100**, following `prefers-color-scheme`. G10/G90 for inline-theme zones |
+| Themes | **White by default**. Pin `data-theme="light"` on the document root. Use G100 or system-following themes only on explicit request. G10/G90 for inline-theme zones |
 | Color | Blue 60 owns interaction; **one expressive family per piece** (purple, cyan, teal or magenta); status hues reserved; data palettes exempt |
 | Type | The whole Plex family is available. Conventions are informed guidance, not bans |
 | Method | Light EDT pre-flight: a Hill (Who / What / Wow) before non-trivial work |
