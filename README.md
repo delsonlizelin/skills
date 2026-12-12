@@ -11,6 +11,7 @@ A personal collection of reusable agent skills.
 | [Clear writing](clear-writing/SKILL.md) | Write, revise, review, and explain while preserving meaning, evidence, and the intended voice. |
 | [Wait-what](wait-what/SKILL.md) | Diagnose a reader's stopping point and repair the explanation through clear-writing. |
 | [Copilot session](copilot-session/SKILL.md) | Find, inspect, create, and relay to Copilot conversations, with optional persistent Bark monitoring. |
+| [Model audit](model-audit/SKILL.md) | Review instructions, settings, and personal skills after a model upgrade. Uses the current session model and defaults to a read-only audit. |
 
 ## Install
 
@@ -19,7 +20,7 @@ Clone the repository and copy the skill folders into your agent’s skills direc
 ```sh
 git clone https://github.com/delsonlizelin/skills.git
 mkdir -p ~/.claude/skills
-cp -R skills/ibm-design skills/visual-design-principles skills/grilling skills/grill-me skills/tufte-data-viz skills/clear-writing skills/wait-what skills/copilot-session ~/.claude/skills/
+cp -R skills/ibm-design skills/visual-design-principles skills/grilling skills/grill-me skills/tufte-data-viz skills/clear-writing skills/wait-what skills/copilot-session skills/model-audit ~/.claude/skills/
 ```
 
 For Codex, copy the same folders into `${CODEX_HOME:-$HOME/.codex}/skills/`. The supplied IBM instructions contain `~/.claude/skills/ibm-design` paths; when using another location, resolve those paths against the actual installed `ibm-design` folder.
