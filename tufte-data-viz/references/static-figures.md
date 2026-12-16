@@ -2,34 +2,46 @@
 
 For PNG, PDF, print, and report figures.
 
+## Editorial starting points
+
+Use these as defaults before expanding complexity — never as excuses to trim units, signs, qualifications, or necessary decoding cues:
+
+| Element | Useful starting point | Reason to expand |
+|---|---|---|
+| Headline | One finding, normally one line (neutral for exploratory/monitoring views) | A material qualification changes the interpretation |
+| Reading guide | One `How to read:` sentence explaining the hardest decoding step | Multiple unfamiliar encodings genuinely require explanation |
+| Panels | Start with one; add a second when shared alignment creates a comparison | Aligned small multiples expose a cross-group pattern |
+| Callouts | Start with none; usually at most one meaningful callout per panel | Distinct events independently change the reading |
+| Color | One focal hue plus quiet context | Genuine peers or meaningful signed quantities |
+| Numerical labels | Label values central to the finding | Exact lookup is a primary reader task |
+| Footer (`source`) | Source and essential sample context in 1–2 lines (`>= 8.2 pt`) | Additional scope restrictions affect interpretation |
+
+Before removing or adding any text artist, ask: **if I remove this text, what precisely becomes harder to understand or easier to misinterpret?** Keep units, sign conventions, conditions, and material limits; move repeated explanations, formulas, and secondary estimates to accompanying prose.
+
 ## Text placement
 
-One title per figure, integrated or in the caption, never both. A finding-led title needs a quantity or comparison emitted by the plotting program; use a neutral title for exploratory or monitoring views. Derive every occurrence of a number from the same computed value.
+One title per figure — integrated via `add_titles()` or in the document `\caption`, never both. A finding-led title requires a quantity or comparison emitted by the plotting script; derive every occurrence of a number and date from the same computed source.
 
-Apply the decoding rule from SKILL.md to each fragment: keep what is needed to read the marks, once, near the marks; move formulas, selection mechanics, removal counts, and repeated headline values to the adjacent note or report. The footer, when present, usually carries the source and one definition in at most two lines at 9 pt or larger; preserve essential context if more is needed. Write a separate markdown note for the explanatory chain behind an indicator or method; do not load the figure with it.
-
-Panel titles say what differs between panels, in a few words. Axis and legend text are noun phrases with units. Callouts name an event, threshold, or endpoint that changes the reading, nothing the axes or title already say.
+Panel headings (`A. ...`, `B. ...`) state what differs between panels in a few words. Axis and legend text are noun phrases with units. Callouts name an event, threshold, or endpoint that changes the reading — never a paragraph repeating the axes or headline.
 
 ## Canvas and layout
 
-Fix the canvas from the destination column or page before layout. Reserve regions for the text the figure actually needs. As a report starting point, plot rows occupy at least 65% of canvas height, gaps excluded and side-by-side panels counted once. If the figure feels text-heavy, remove repeated explanation or revise the grouping; do not sacrifice necessary labels or qualifications to reach a percentage. A justified layout may use a different proportion if the comparison remains readable.
+Pick a physical canvas preset from `CANVAS_PRESETS` before laying out panels (`single`, `wide`, `grid`, `tall` for 150-DPI standalone PNGs; `paper_single` `6.4 × 3.8 in` or `paper_wide` `6.45 × 3.2 in` for 1:1 placement in A4 LaTeX columns at 300 DPI; `paper_landscape` `9.6 × 4.4 in` for wide slides/landscape).
 
-Size panels by the evidence they carry, not by symmetry. Combine panels only when shared alignment creates a comparison; remove a panel that says no more than a sentence. Share axes only for compatible quantities. Carry a shared event band through aligned panels at identical extents and keep it quieter than the paths.
+As a starting target, visible data axes should cover at least **55%** of canvas height (measured as the union of vertical axis intervals, excluding inter-row gaps — matching `tufte_mpl.audit_figure()`). Size panels by the evidence they carry, not by symmetry; drop any panel that says no more than a sentence. Share axes only for compatible quantities. Carry a shared event band through aligned panels at identical extents and keep it quieter than the data paths.
 
-Choose the arrangement by the reader's comparison: an overlay can expose divergence among a few legible peers; aligned small multiples can reveal individual paths hidden by overlap. Neither a series count nor a desire for empty space decides this alone. Keep related panels closer than unrelated sections, and make any shared label's scope visually clear.
+Design type sizes for the final physical or display reading width, not the working screen. Wide and multi-panel canvases shrink proportionally when placed in a narrow column; if labels only fit after shrinking below readable size, change the arrangement or split the figure rather than truncating or compressing words into jargon.
 
-Choose type sizes from the final physical size, not the working canvas. If labels only fit after shrinking, change the layout. Wrap or reflow instead of truncating; shorten by removing whole facts, not articles or conjunctions.
-
-A selected visual system supplies title typography, not the finding. Tufte retains title wording and evidence requirements; an IBM headline may wrap across two or three lines while an exploratory chart still uses a neutral title. See [design-system integration](design-systems.md).
+A selected external visual system supplies title typography, not the finding. Tufte retains title wording and evidence requirements. See [design-system integration](design-systems.md).
 
 ## Export
 
-Save without `bbox_inches="tight"` or any automatic cropping; a long text artist must never resize the output. Read back the exported pixel or page dimensions. Export vector when the target supports it, otherwise enough DPI for the physical size.
+Export through `save_figure(fig, path)` with fixed canvas bounds (never `bbox_inches="tight"` or ambient transparency). For raster exports (PNG/WebP/JPEG), `save_figure()` verifies actual pixel dimensions and opacity against the requested `figsize` and DPI automatically; for PDF/vector exports (generated only when explicitly requested), verify page dimensions and rendering visually.
 
 ## Final-size checks
 
-1. Render at the intended output size and view it whole before zooming.
-2. Check wrapping, clipping, collisions, glyph coverage, contrast, and every canvas edge. After the first draw, measure crowded labels in display coordinates; data-coordinate offsets do not guarantee separation.
-3. Confirm every panel, callout, and text line earns its space.
-4. Check grayscale, color-vision deficiency, or print when the destination needs them.
-5. Emit headline values and sample counts from the data or program; never transcribe them from the render.
+1. Read every `[tufte-qc] WARN ...` emitted by `save_figure()` and fix clipping, cross-panel/legend overlaps, font fallback/drift, ground/palette drift, uncentered diverging colormaps, duplicate ticks, tiny text, output-size drift, or cramped plot height.
+2. Open the exported PNG at its intended reading width and inspect it whole before zooming.
+3. Confirm the main comparison is visible before reading explanatory prose, and check glyph coverage (including CJK and minus signs) and contrast on `#ffffff`.
+4. Check grayscale or color-vision deficiency when fine distinctions carry the argument.
+5. Emit headline values, dates, and sample counts from program stdout; never transcribe them from rendered pixels.
